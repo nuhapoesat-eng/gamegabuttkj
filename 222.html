@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Kubus 3D HTML</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            perspective: 1000px; /* Untuk efek 3D */
+        }
+        #container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-style: preserve-3d;
+            transform: translate(-50%, -50%);
+        }
+        .face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid #fff;
+            background: rgba(0, 255, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        .front { transform: translateZ(50px); }
+        .back { transform: rotateY(180deg) translateZ(50px); }
+        .right { transform: rotateY(90deg) translateZ(50px); }
+        .left { transform: rotateY(-90deg) translateZ(50px); }
+        .top { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-family: Arial;
+        }
+    </style>
+</head>
+<body>
+    <div id="info">Drag mouse untuk putar kubus. Klik untuk ubah warna!</div>
+    <div id="container">
+        <div class="face front">fatahul</div>
+        <div class="face back">najib</div>
+        <div class="face right">weldi</div>
+        <div class="face left">enggar</div>
+        <div class="face top">ainpenyakit</div>
+        <div class="face bottom">adit</div>
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const faces = document.querySelectorAll('.face');
+        let isDragging = false;
+        let startX, startY, rotateX = 0, rotateY = 0;
+
+        // Animasi putar otomatis
+        function animate() {
+            rotateX += 0.5;
+            rotateY += 0.5;
+            container.style.transform = `translate(-50%, -50%) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Event untuk drag mouse
+        document.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.clientX - startX;
+            const deltaY = e.clientY - startY;
+            rotateY += deltaX * 0.5;
+            rotateX -= deltaY * 0.5;
+            container.style.transform = `translate(-50%, -50%) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        // Klik untuk ubah warna
+        container.addEventListener('click', () => {
+            const colors = ['red', 'blue', 'yellow', 'purple', 'orange'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            faces.forEach(face => face.style.background = `rgba(${randomColor === 'red' ? '255,0,0' : randomColor === 'blue' ? '0,0,255' : randomColor === 'yellow' ? '255,255,0' : randomColor === 'purple' ? '128,0,128' : '255,165,0'}, 0.8)`);
+        });
+    </script>
+</body>
+</html>
